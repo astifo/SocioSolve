@@ -1,8 +1,8 @@
-<img src=".github/astifo/banner.svg" alt="astifo-starter · Astifo" width="100%">
+<img src=".github/astifo/banner.svg" alt="SocioSolve · Astifo" width="100%">
 
-# astifo-starter
+# SocioSolve
 
-<!-- starter-hint -->Use this template to start a new Astifo project.<!-- /starter-hint -->
+<!-- Document purpose, setup, usage and tests here. -->
 
 <details><summary>Project journal</summary>
 
