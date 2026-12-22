@@ -8,7 +8,7 @@
 
 [![Smart India Hackathon](https://img.shields.io/badge/Smart%20India%20Hackathon-2024%20%2F%202026-orange.svg?style=for-the-badge)](#)
 [![Organization: Govt of Jharkhand](https://img.shields.io/badge/Organization-Govt.%20of%20Jharkhand-138808.svg?style=for-the-badge)](#)
-[![Branch: astifo](https://img.shields.io/badge/Branch-astifo-blue.svg?style=for-the-badge)](#)
+[![Branch: main](https://img.shields.io/badge/Branch-main-blue.svg?style=for-the-badge)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](#)
 
 <p align="center">
@@ -245,12 +245,12 @@ SERVER_BASE_URL=http://localhost:8000/api/v1 python -m pytest tests/e2e -q
 
 <div align="center">
   <b>SocioSolve — Empowering Jharkhand Through Technology, Transparency & Collaboration</b><br>
-  <i>Built for Smart India Hackathon · Maintained on branch <code>astifo</code></i>
+  <i>Built for Smart India Hackathon · Maintained on branch <code>main</code></i>
 </div>
 
 ## Source and credits
 
-Imported from [SocioSolve-hehe at b581d0dc](https://github.com/astifo/SocioSolve-hehe/tree/b581d0dc934ed933e3e4c9b5bde7d27b605f779c), a fork of [lucario-1-7/sih26](https://github.com/lucario-1-7/sih26). The [source history](https://github.com/astifo/SocioSolve-hehe/commits/b581d0dc934ed933e3e4c9b5bde7d27b605f779c/) credits GryffinX, lucario-1-7 and astifo.
+Imported from the SocioSolve-hehe fork at [upstream revision b581d0dc](https://github.com/lucario-1-7/sih26/tree/b581d0dc934ed933e3e4c9b5bde7d27b605f779c) of [lucario-1-7/sih26](https://github.com/lucario-1-7/sih26). The [source history](https://github.com/lucario-1-7/sih26/commits/b581d0dc934ed933e3e4c9b5bde7d27b605f779c/) credits GryffinX, lucario-1-7 and astifo.
 
 The original README displays an MIT badge. The source snapshot includes no standalone license file. The Astifo notice below covers Astifo’s own original work and does not replace third-party rights or terms.
 
