@@ -37,18 +37,18 @@ In traditional grievance systems, citizen complaints hit bureaucratic bottleneck
 
 **SocioSolve** transforms passive grievances into active community R&D and solution engineering:
 
-1. 👥 **Multilingual Citizen Crowdsourcing**: Low-friction issue filing with voice/text (English, Hindi, and Hinglish), geolocation, photo evidence, and tracking codes.
-2. 🤖 **Human-in-the-Loop AI Intelligence**: Real-time 384-dimensional semantic embeddings (`sentence-transformers`), automated domain clustering, field-intensity scoring, and **auditable duplicate detection** where AI recommends and officers decide.
-3. 🏫 **University & Academic Research Integration**: Clustered challenges are converted into funded academic problem statements, student capstone projects, and faculty research grants across Jharkhand universities.
-4. 🏭 **Industry & CSR Consortium Matching**: Intelligent capability-matching engine pairs universities with corporate partners for CSR funding, technical mentorship, equipment, and pilot rollouts.
-5. 🛡️ **Zero-Tamper Auditability**: Complete state transitions, duplicate resolutions, and milestone verifications are enforced by database-level triggers into an append-only ledger.
+1. **Citizen reporting.** The English and Hindi web interface accepts a title, description, administrative area and optional PIN. GPS and media previews stay in the browser. The portal labels sample coordinates when device location is unavailable.
+2. **Human review.** Workers generate 384-dimensional embeddings, classify reports and suggest duplicate candidates. Validators or superadmins record decisions and corrections.
+3. **University projects.** Teams organize related reports into projects, track participants and milestones, submit deliverables and document outcomes for review.
+4. **Industry collaboration.** Organizations propose funding, mentoring or equipment commitments. The platform records decisions and fulfillment.
+5. **Solution reuse.** Published solutions can be matched with related clusters for review. A match is a recommendation.
 
 ---
 
 ## 🏛️ End-to-End Civic Life Cycle
 
 ```
-[ Citizen Report ] ──> [ Geotag & Photo ] ──> [ AI Embedding & Domain Routing ]
+[ Citizen Report ] ──> [ Area and PIN   ] ──> [ AI Embedding & Domain Routing ]
                                                             │
                                                             ▼
                                            [ AI Duplicate Scoring Queue ]
@@ -146,11 +146,11 @@ Every account belongs to a designated **Domain** governed by strict database con
 
 | Domain | Allowed Roles | Primary Responsibilities |
 |:---|:---|:---|
-| **Citizen** | `citizen` | Submit geo-tagged challenges, receive SMS progress updates, view local solutions. |
-| **Government** | `validator`<br>`field_assistant` | Validate challenges, review AI duplicate proposals, verify field deliverables across Jharkhand blocks & panchayats. |
-| **University** | `coordinator`<br>`faculty` | Review civic clusters, assemble student teams, request research grants, submit deliverables. |
+| **Citizen** | `citizen` | Submit and track reports, search by tracking code and view report details. |
+| **Government** | `validator`<br>`field_assistant` | Assist with reporting, review duplicates and verify impact claims according to role. |
+| **University** | `coordinator`<br>`faculty` | Review civic clusters, assemble student teams, manage milestones, submit deliverables. |
 | **Industry** | `industry` | Allocate CSR funding, provide specialized lab equipment, sponsor technical mentors, pilot prototypes. |
-| **Superadmin** | `superadmin` | Onboard verified institutions, configure administrative boundaries, monitor state-level analytics. |
+| **Superadmin** | `superadmin` | Onboard verified institutions, manage user accounts, monitor state-level analytics. |
 
 ---
 
@@ -160,7 +160,7 @@ Every account belongs to a designated **Domain** governed by strict database con
 - **Docker & Docker Compose** (v20+)
 - **Node.js 24 LTS** and npm 11 for both web apps
 - **Python** (3.11 or 3.12)
-- **Flutter SDK** (3.11+ for mobile)
+- **Flutter SDK** with Dart 3.11 or a compatible later Dart 3 release for mobile
 
 ### 2. Environment Configuration
 Copy the template and generate a local secret:
@@ -208,6 +208,8 @@ npm.cmd run dev -- -p 3001
 👉 Open **[http://localhost:3001](http://localhost:3001)** in your browser.
 
 ### Option C: Customer Mobile App (Android / iOS)
+
+The [Flutter app](Customer_App/README.md) currently selects demo login in source. Use an isolated demo environment. Production sign-in requires a client change and device testing.
 ```powershell
 cd Customer_App
 flutter pub get
@@ -242,7 +244,7 @@ Run the [live workflow test](tests/e2e/README.md) with the API, worker and ML se
 
 ## 🔒 Security and deployment
 
-- Treat this repository as a development project. For deployment set `ENVIRONMENT=production`, disable demo mode in the API and both clients, configure authentication and restrict allowed origins. Development OTP helpers and demo identities must stay out of production.
+- Treat this repository as a development project. For deployment set `ENVIRONMENT=production`, disable demo mode in the API and both web clients, configure authentication and restrict allowed origins. Development OTP helpers and demo identities must stay out of production.
 - Keep secrets in an external secret store or ignored local configuration. Review staged files and scan history before changing visibility. Ignore rules cannot protect credentials already in history.
 - Review the [dependency and release checklist](SECURITY.md) before publishing. Keep the source credits and confirm permissions for imported code, data and model files.
 

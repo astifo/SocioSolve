@@ -26,7 +26,7 @@ ARQ Worker (shares server code, runs background jobs)
   functions.
 - Duplicate detection is **human-in-the-loop**: the ML engine only returns
   ranked candidate matches with a similarity score; a human reviewer
-  (`officer`/`admin`) records the final `DUPLICATE` / `NOT_DUPLICATE`
+  (`validator`/`superadmin`) records the final `DUPLICATE` / `NOT_DUPLICATE`
   decision, which is persisted as an auditable, append-only record. Nothing
   is ever auto-merged or deleted. A reviewer *can* correct an earlier
   decision on the same candidate pair — see "Duplicate decisions" below.
@@ -45,8 +45,9 @@ ARQ Worker (shares server code, runs background jobs)
 server/     FastAPI backend — routers, services, repositories, models, workers
 ml/         ML service — embeddings, duplicate detection, scoring, matching
 database/   Alembic migrations (source of truth for schema)
-client/     Web frontend (scaffold only — not yet built; see Known Limitations)
-mobile/     Flutter app (scaffold only — not yet built; see Known Limitations)
+client/          Institutional portal (Next.js and React)
+citizen-portal/  Citizen portal (Next.js and React)
+Customer_App/    Flutter client for demonstrations
 docker-compose.yml
 ```
 
@@ -55,7 +56,7 @@ docker-compose.yml
 - Docker + Docker Compose
 - Python 3.11 or 3.12 (tested on 3.12; avoid very new releases — some ML
   dependencies lag behind on wheel availability)
-- Node/Flutter — only once client/mobile implementation begins
+- Node 24 for web clients and Flutter with Dart 3.11 for mobile work
 
 ## Environment Setup
 
@@ -139,11 +140,11 @@ cd ml && .venv/Scripts/python -m pytest -q
 cd server && .venv/Scripts/python -m pytest -q
 ```
 
-Server integration tests run against `TEST_DATABASE_URL` (a separate
-database on the same Postgres server, e.g. `sih26_test`), never against
-`sih26_dev` — `server/tests/conftest.py` redirects `DATABASE_URL` before the
-app is imported, so this applies transparently to both the `db` fixture and
-the in-process `client`. One-time setup:
+Set TEST_DATABASE_URL in the server test environment **before running pytest**.
+The fixture falls back to DATABASE_URL when it is missing. Use a disposable
+database for both settings in the test shell. See the [project setup](../README.md)
+and [end-to-end checks](../tests/e2e/README.md). Prepare the test database once
+from the project root in a Bash shell on Windows.
 
 ```
 psql ... -c "CREATE DATABASE sih26_test"
@@ -152,10 +153,7 @@ DATABASE_URL=postgresql+asyncpg://<user>:<password>@localhost:5433/sih26_test \
   ../server/.venv/Scripts/python -m alembic -c alembic.ini upgrade head
 ```
 
-If `TEST_DATABASE_URL` isn't set, tests fall back to `DATABASE_URL` (the dev
-database) — set it to keep test runs from leaving data there. There's still
-no per-test transaction-rollback fixture — tests use unique data (UUIDs) to
-avoid collisions instead, which is enough at the current test volume.
+Tests use unique data and can leave rows behind. Keep them separate from development and production data.
 
 ## API Documentation
 
@@ -208,7 +206,7 @@ always recomputed from the *latest* decision per candidate pair, so a
 correction can reopen a challenge a prior decision had marked `duplicate`,
 or re-mark one a prior decision had cleared. Every correction writes an
 audit log entry (`duplicate.decision.corrected`) that references the
-decision it corrects. RBAC (`officer`/`admin`) applies identically to the
+decision it corrects. RBAC (`validator`/`superadmin`) applies identically to the
 initial decision and to any correction.
 
 ### ML service unavailability
@@ -235,30 +233,12 @@ the client.
   database level (a trigger, not just application convention) — see
   `database/alembic/versions/c64f1440c539_*.py`.
 
-## Known Limitations
+## Integration boundaries
 
-- **Client/mobile**: only directory scaffolding exists (`client/src`,
-  `mobile/lib`) — no application code yet, per the instruction to hold off
-  until backend API contracts are stable.
-- **SMS/OTP delivery**: no SMS gateway is integrated. `ConsoleOtpSender`
-  only logs that a code was dispatched — it never logs or returns the code
-  itself ("No plaintext OTPs" per CLAUDE.md applies in development too).
-  Tests inject a fake `OtpSender` to capture the code instead. Swap in a
-  real provider (e.g. MSG91/Twilio) behind the same `OtpSender` interface
-  before production use.
-- **Administrative area seeding**: there's no CRUD API for
-  `administrative_areas` yet (STATE/DISTRICT/BLOCK/GP/VILLAGE hierarchy) —
-  rows must be seeded directly (e.g. via a script) before challenges can
-  reference a `administrative_area_id`. Not exposed as an endpoint since no
-  reviewer/admin workflow for managing it was specified.
-- **Scoring endpoints** (field intensity / priority / tractability) are
-  fully implemented and tested in the ML service but are not yet wired to a
-  server-side API route — no business requirement/UI consumes them yet.
-- **RBAC role set**: uses exactly the four roles from the security skill
-  (`citizen`, `officer`, `analyst`, `admin`). `officer` covers both
-  "government administrator" and "duplicate reviewer" responsibilities
-  from the prompt — no separate external government-validator service
-  exists, matching the explicit instruction not to build one.
+- The [citizen portal](../citizen-portal/README.md), [institutional portal](../client/README.md) and [Flutter client](../Customer_App/README.md) use the API. Start setup commands from the repository root unless a different directory is shown.
+- The API supports MSG91 integration. Development OTP helpers and demo accounts require separate configuration. The Flutter client currently selects demo login.
+- Seed administrative areas before accepting reports. The API lists existing areas. Classifications and matching results assist human review.
+- The API enforces seven roles across five domains. See [the role definitions](../server/app/models/enums.py) and [the project guide](../README.md). Validators and superadmins handle duplicate decisions.
 
 ## Dependency maintenance
 
