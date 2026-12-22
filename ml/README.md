@@ -53,7 +53,7 @@ docker-compose.yml
 ## Prerequisites
 
 - Docker + Docker Compose
-- Python 3.11 (3.12/3.13 also work; avoid very new releases — some ML
+- Python 3.11 or 3.12 (tested on 3.12; avoid very new releases — some ML
   dependencies lag behind on wheel availability)
 - Node/Flutter — only once client/mobile implementation begins
 
@@ -259,3 +259,7 @@ the client.
   "government administrator" and "duplicate reviewer" responsibilities
   from the prompt — no separate external government-validator service
   exists, matching the explicit instruction not to build one.
+
+## Dependency maintenance
+
+Use the pinned Torch and Sentence Transformers versions in `requirements.txt`. Keep the 384-dimensional multilingual model consistent with stored vectors. Run the ML and server integration suites after changes. Only load trusted joblib and pickle artifacts. Review their provenance before distribution.

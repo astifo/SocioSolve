@@ -18,18 +18,18 @@ PHONE_TAKEN = HTTPException(
     detail={"detail": "A user with this phone number already exists", "code": "CONFLICT"},
 )
 INVALID_DOMAIN_ROLE = HTTPException(
-    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+    status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
     detail={"detail": "role is not valid for the given domain", "code": "INVALID_DOMAIN_ROLE"},
 )
 ORG_NOT_FOUND = HTTPException(
-    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+    status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
     detail={
         "detail": "organization_id does not reference an existing organization",
         "code": "INVALID_ORGANIZATION",
     },
 )
 ORG_REQUIRED = HTTPException(
-    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+    status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
     detail={"detail": "organization_id is required for this domain", "code": "ORGANIZATION_REQUIRED"},
 )
 SELF_MODIFICATION_FORBIDDEN = HTTPException(

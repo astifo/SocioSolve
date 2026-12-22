@@ -70,7 +70,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         # json.dumps cannot serialize; this is the same conversion FastAPI's
         # own default RequestValidationError handler applies.
         return JSONResponse(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content={
                 "detail": "Validation failed",
                 "code": "VALIDATION_ERROR",

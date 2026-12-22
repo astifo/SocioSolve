@@ -9,14 +9,13 @@ import {
   ThumbsUp,
   MapPin,
   ArrowUpRight,
-  Building2,
-  CheckCircle2,
+
   Clock,
-  FileText,
+
   Camera,
-  Layers,
+
   GraduationCap,
-  Sparkles
+
 } from 'lucide-react';
 
 interface ProblemCardProps {

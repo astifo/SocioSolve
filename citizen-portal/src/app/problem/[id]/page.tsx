@@ -12,16 +12,15 @@ import {
   Building2,
   Calendar,
   User,
-  ShieldCheck,
+
   FileText,
-  Image as ImageIcon,
+
   Compass,
   CheckCircle2,
   Clock,
   Share2,
   ExternalLink,
-  Sparkles,
-  Layers
+
 } from 'lucide-react';
 
 export default function ProblemDetailPage() {

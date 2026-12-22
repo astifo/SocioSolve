@@ -14,7 +14,7 @@ import {
   Users2,
   Lightbulb,
   CheckCircle2,
-  Sparkles,
+
   ChevronDown
 } from 'lucide-react';
 
@@ -60,7 +60,6 @@ export default function LandingPage() {
 
       </section>
 
-
       {/* ========================================================================= */}
       {/* ACTION PORTAL STRIP (IMMEDIATELY BELOW HERO)                              */}
       {/* ========================================================================= */}
@@ -91,7 +90,6 @@ export default function LandingPage() {
           </Link>
         </div>
       </section>
-
 
       {/* ========================================================================= */}
       {/* 2.2 SECOND TAGLINE SECTION                                                */}
@@ -140,7 +138,6 @@ export default function LandingPage() {
 
         </div>
       </section>
-
 
       {/* ========================================================================= */}
       {/* 2.3 "HOW IT WORKS" SECTION                                                */}
@@ -237,12 +234,10 @@ export default function LandingPage() {
         </div>
       </section>
 
-
       {/* ========================================================================= */}
       {/* 2.4 "STATISTICS" SECTION (CIRCULAR BADGES)                                 */}
       {/* ========================================================================= */}
       <StatsCircles />
-
 
       {/* ========================================================================= */}
       {/* BOTTOM CITIZEN ACTION STRIP                                               */}

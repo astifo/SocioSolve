@@ -38,16 +38,14 @@ def test_full_duplicate_workflow_over_real_http(client):
     assert health["redis"] == "ok"
     assert health["ml_service"] == "ok", "ML service must be reachable for this e2e test"
 
-    # This test needs at least one administrative area to exist; it does not
-    # create one (no admin API exists yet — see root README Known Limitations).
-    # Skip gracefully if none is seeded.
+    # Reuse an existing area or seed one in a fresh test database.
     import asyncio
     import sys
 
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "server"))
     from app.db.session import AsyncSessionLocal  # noqa: E402
     from app.models.administrative_area import AdministrativeArea  # noqa: E402
-    from app.models.enums import AdministrativeLevel, Role  # noqa: E402
+    from app.models.enums import AdministrativeLevel, Domain, Role  # noqa: E402
     from app.models.user import User  # noqa: E402
     from app.core.security import TokenType, create_token  # noqa: E402
     from sqlalchemy import select  # noqa: E402
@@ -62,26 +60,26 @@ def test_full_duplicate_workflow_over_real_http(client):
                 await db.commit()
                 await db.refresh(area)
 
-            suffix = uuid.uuid4().hex[:8]
-            citizen = User(phone=f"+91900{suffix}", name="E2E Citizen", role=Role.CITIZEN)
-            officer = User(phone=f"+91901{suffix}", name="E2E Officer", role=Role.OFFICER)
-            db.add_all([citizen, officer])
+            suffix = f"{uuid.uuid4().int % 10**7:07d}"
+            citizen = User(phone=f"+91900{suffix}", name="E2E Citizen", role=Role.CITIZEN, domain=Domain.CITIZEN)
+            validator = User(phone=f"+91901{suffix}", name="E2E Validator", role=Role.VALIDATOR, domain=Domain.GOVERNMENT)
+            db.add_all([citizen, validator])
             await db.commit()
             await db.refresh(citizen)
-            await db.refresh(officer)
+            await db.refresh(validator)
 
             citizen_token, _ = create_token(
                 user_id=citizen.id, role="citizen", token_type=TokenType.ACCESS, expires_minutes=15
             )
-            officer_token, _ = create_token(
-                user_id=officer.id, role="officer", token_type=TokenType.ACCESS, expires_minutes=15
+            validator_token, _ = create_token(
+                user_id=validator.id, role="validator", token_type=TokenType.ACCESS, expires_minutes=15
             )
-            return area.id, citizen_token, officer_token
+            return area.id, citizen_token, validator_token
 
-    area_id, citizen_token, officer_token = asyncio.run(_setup())
+    area_id, citizen_token, validator_token = asyncio.run(_setup())
 
     citizen_headers = {"Authorization": f"Bearer {citizen_token}"}
-    officer_headers = {"Authorization": f"Bearer {officer_token}"}
+    validator_headers = {"Authorization": f"Bearer {validator_token}"}
 
     # A run-unique token keeps this run's pair unambiguously nearest to each
     # other, even though the dev DB accumulates challenges across test runs.
@@ -109,7 +107,7 @@ def test_full_duplicate_workflow_over_real_http(client):
     for _ in range(15):
         time.sleep(1)
         candidates = client.get(
-            f"/duplicate/challenges/{duplicate['id']}/candidates", headers=officer_headers
+            f"/duplicate/challenges/{duplicate['id']}/candidates", headers=validator_headers
         ).json()
         if candidates:
             break
@@ -119,7 +117,7 @@ def test_full_duplicate_workflow_over_real_http(client):
 
     decision_resp = client.post(
         "/duplicate/decisions",
-        headers=officer_headers,
+        headers=validator_headers,
         json={
             "challenge_id": duplicate["id"],
             "candidate_challenge_id": original["id"],

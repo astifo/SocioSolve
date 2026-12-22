@@ -6,13 +6,13 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useAppStore } from '@/store/useAppStore';
 import { translations } from '@/lib/translations';
 import { JHARKHAND_DISTRICTS } from '@/lib/seedData';
-import { Category, ProblemStatus } from '@/types';
+import { Category } from '@/types';
 import { ProblemCard } from '@/components/ProblemCard';
 import {
   PlusCircle,
   Compass,
   Search,
-  SlidersHorizontal,
+
   MapPin,
   TrendingUp,
   RotateCcw,
@@ -20,10 +20,9 @@ import {
   List,
   GraduationCap,
   CheckCircle2,
-  Clock,
-  Sparkles,
+
   Layers,
-  ArrowRight
+
 } from 'lucide-react';
 
 const ALL_CATEGORIES: Category[] = [
@@ -37,14 +36,6 @@ const ALL_CATEGORIES: Category[] = [
   'Accessibility',
   'Public Administration',
   'Rural Livelihoods',
-];
-
-const ALL_STATUSES: ProblemStatus[] = [
-  'Submitted',
-  'Under Review',
-  'Matched with Institution',
-  'In Progress',
-  'Solution Implemented',
 ];
 
 function DashboardContent() {
@@ -75,12 +66,12 @@ function DashboardContent() {
   const [quickFilter, setQuickFilter] = useState<'all' | 'rd' | 'implemented' | 'trending'>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'compact'>('grid');
 
-  // Sync if URL param changes
-  useEffect(() => {
-    if (districtParam) {
-      setSelectedDistrict(districtParam);
-    }
-  }, [districtParam]);
+  // Reset the local filter only when navigation changes the district.
+  const [previousDistrict, setPreviousDistrict] = useState(districtParam);
+  if (districtParam !== previousDistrict) {
+    setPreviousDistrict(districtParam);
+    if (districtParam) setSelectedDistrict(districtParam);
+  }
 
   // Overall Platform Intelligence Metrics
   const stats = useMemo(() => {
@@ -395,7 +386,7 @@ function DashboardContent() {
                 </span>
                 <select
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
+                  onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
                   className="bg-[#FAF8F5] border border-black/30 rounded-xl px-3 py-2 text-xs font-bold text-black focus:bg-white focus:outline-none focus:ring-2 focus:ring-black cursor-pointer"
                 >
                   <option value="upvotes">{t.sortUpvotes}</option>

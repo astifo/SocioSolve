@@ -27,14 +27,11 @@ export const TopBar: React.FC = () => {
 
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = React.useSyncExternalStore(subscribeHydration, () => true, () => false);
 
   const langRef = useRef<HTMLDivElement>(null);
   const userRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // Update HTML data-font-size attribute when textScale changes
   useEffect(() => {
@@ -297,3 +294,8 @@ export const TopBar: React.FC = () => {
     </header>
   );
 };
+
+// Hydration needs a server snapshot but no external change events.
+function subscribeHydration() {
+  return () => {};
+}

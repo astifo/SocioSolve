@@ -5,9 +5,9 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAppStore } from '@/store/useAppStore';
 import { translations } from '@/lib/translations';
-import { Problem, Milestone } from '@/types';
+import { Problem } from '@/types';
 import {
-  Compass,
+
   Search,
   CheckCircle2,
   Clock,
@@ -15,11 +15,9 @@ import {
   MapPin,
   Copy,
   Check,
-  ArrowRight,
-  Sparkles,
+
   ExternalLink,
-  ShieldCheck,
-  AlertCircle
+
 } from 'lucide-react';
 
 function TrackContent() {
@@ -44,18 +42,20 @@ function TrackContent() {
   );
   const [copied, setCopied] = useState(false);
 
-  // Update selected problem if searchCode or URL param changes
-  useEffect(() => {
-    if (initialId) {
-      const match = problems.find(
-        (p) => p.trackingCode.toLowerCase() === initialId.toLowerCase() || p.id === initialId
-      );
-      if (match) {
-        setSelectedProblemId(match.id);
-        setSearchCode(match.trackingCode);
-      }
+  // A deep link can resolve after the live problems arrive. Keep manual
+  // searches intact when the same match is refreshed in the background.
+  const linked = initialId ? problems.find(
+    (p) => p.trackingCode.toLowerCase() === initialId.toLowerCase() || p.id === initialId
+  ) : undefined;
+  const linkKey = JSON.stringify([initialId, linked?.id, linked?.trackingCode]);
+  const [previousLink, setPreviousLink] = useState<string | null>(null);
+  if (linkKey !== previousLink) {
+    setPreviousLink(linkKey);
+    if (linked) {
+      setSelectedProblemId(linked.id);
+      setSearchCode(linked.trackingCode);
     }
-  }, [initialId, problems]);
+  }
 
   const currentProblem: Problem | undefined = useMemo(() => {
     return problems.find((p) => p.id === selectedProblemId) || problems[0];

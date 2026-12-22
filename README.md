@@ -82,7 +82,7 @@ The SocioSolve ecosystem is structured with strict network boundaries, stateless
 │                                      CLIENT TIER                                       │
 │                                                                                        │
 │   📱 Customer_App           🌐 citizen-portal                      🏢 client           │
-│   (Flutter Mobile App)      (Next.js 16 / React 19)                (Next.js 14 Web)    │
+│   (Flutter Mobile App)      (Next.js 16 / React 19)                (Next.js 16 Web)    │
 │   Citizen Android/iOS       Public Reporting & Tracking            Govt / Univ / Ind   │
 └──────────────────────────────────────────┬─────────────────────────────────────────────┘
                                            │
@@ -120,7 +120,7 @@ The SocioSolve ecosystem is structured with strict network boundaries, stateless
 SocioSolve/
 ├── citizen-portal/       # Next.js 16 + React 19 + Tailwind CSS v4 Citizen Web Application
 ├── Customer_App/         # Flutter Mobile App for Android & iOS (Dart 3.11+, Secure Storage)
-├── client/               # Next.js 14 Institutional Web Portal (Govt, Univ, Industry, Admin)
+├── client/               # Next.js 16 Institutional Web Portal (Govt, Univ, Industry, Admin)
 ├── server/               # FastAPI Async Backend, SQLAlchemy 2, ARQ Worker, Domain RBAC
 │   ├── app/
 │   │   ├── api/v1/       # Modular API routers (auth, challenges, clusters, matching...)
@@ -158,14 +158,14 @@ Every account belongs to a designated **Domain** governed by strict database con
 
 ### 1. Prerequisites
 - **Docker & Docker Compose** (v20+)
-- **Node.js** (v20+) & `npm.cmd` (or `pnpm`)
+- **Node.js 24 LTS** and npm 11 for both web apps
 - **Python** (3.11 or 3.12)
 - **Flutter SDK** (3.11+ for mobile)
 
 ### 2. Environment Configuration
 Copy the template and generate a local secret:
 ```powershell
-cp .env.example .env
+Copy-Item .env.example .env
 python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 Set the generated key in `.env` under `SECRET_KEY`.
@@ -194,7 +194,7 @@ cd database
 ### Option A: Citizen Web Portal (Port 3000)
 ```powershell
 cd citizen-portal
-npm.cmd install
+npm.cmd ci
 npm.cmd run dev
 ```
 👉 Open **[http://localhost:3000](http://localhost:3000)** in your browser.
@@ -202,7 +202,7 @@ npm.cmd run dev
 ### Option B: Institutional Web Portal (Port 3001)
 ```powershell
 cd client
-npm.cmd install
+npm.cmd ci
 npm.cmd run dev -- -p 3001
 ```
 👉 Open **[http://localhost:3001](http://localhost:3001)** in your browser.
@@ -217,29 +217,34 @@ flutter run
 
 ---
 
-## 🧪 Comprehensive Verification Suite
+## 🧪 Verification
+
+Use a disposable PostgreSQL database with pgvector, a dedicated Redis instance and a local ML service. Set `TEST_DATABASE_URL` and `DATABASE_URL` to the same test database before migrations and tests. Set `REDIS_URL`, `ML_SERVICE_URL` and a fresh test-only `SECRET_KEY`. Never run these tests against production data. The ML suite needs the multilingual MiniLM model cached or available on first use.
+
+Create separate Python environments in `ml/.venv` and `server/.venv`, then install each service's `requirements.txt` in its own environment. The commands below run from the repository root in PowerShell.
 
 ```powershell
-# 1. ML Microservice unit & integration tests
-cd ml
-python -m pytest -q
+Push-Location database
+..\server\.venv\Scripts\python -m alembic upgrade head
+Pop-Location
 
-# 2. Server API, RBAC & Worker tests
-cd ../server
-python -m pytest -q
+Push-Location ml
+.\.venv\Scripts\python -m pytest -q
+Pop-Location
 
-# 3. Full-stack end-to-end live testing
-cd ..
-SERVER_BASE_URL=http://localhost:8000/api/v1 python -m pytest tests/e2e -q
+# Start the ML service before running server integration tests.
+Push-Location server
+.\.venv\Scripts\python -m pytest -q
+Pop-Location
 ```
 
----
+Run the [live workflow test](tests/e2e/README.md) with the API, worker and ML service on the same test stack. Each web app has its own lockfile. Run `npm ci`, `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run build` and `npm audit` in each directory.
 
-## 🔒 Security & Data Privacy Compliance
+## 🔒 Security and deployment
 
-- **No Plaintext Passwords / OTPs**: Strict OTP verification using MSG91 Indian DLT compliant gateways with zero plaintext credential exposure.
-- **Append-Only Immutability**: All civic state changes and duplicate review resolutions produce audit entries protected by PostgreSQL database triggers that reject `UPDATE` and `DELETE`.
-- **Zero Leaks Standard**: Clean `.gitignore` guarantees local `.env.local` files, certificates, private keys, and temporary tokens are never committed.
+- Treat this repository as a development project. For deployment set `ENVIRONMENT=production`, disable demo mode in the API and both clients, configure authentication and restrict allowed origins. Development OTP helpers and demo identities must stay out of production.
+- Keep secrets in an external secret store or ignored local configuration. Review staged files and scan history before changing visibility. Ignore rules cannot protect credentials already in history.
+- Review the [dependency and release checklist](SECURITY.md) before publishing. Keep the source credits and confirm permissions for imported code, data and model files.
 
 ---
 

@@ -17,7 +17,7 @@ NOT_FOUND = HTTPException(
     status_code=status.HTTP_404_NOT_FOUND, detail={"detail": "Project not found", "code": "NOT_FOUND"}
 )
 CLUSTER_NOT_FOUND = HTTPException(
-    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+    status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
     detail={"detail": "cluster_id does not reference an existing cluster", "code": "INVALID_CLUSTER"},
 )
 CROSS_ORGANIZATION_FORBIDDEN = HTTPException(

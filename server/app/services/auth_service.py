@@ -251,7 +251,7 @@ async def demo_login(db: AsyncSession, *, persona: str, ip_address: str | None) 
     config = DEMO_PERSONAS.get(persona)
     if config is None:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={"detail": f"Unknown demo persona '{persona}'.", "code": "UNKNOWN_DEMO_PERSONA"},
         )
     role, domain, phone, org_name = config

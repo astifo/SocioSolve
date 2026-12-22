@@ -21,7 +21,7 @@ from sqlalchemy import Select, tuple_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 INVALID_CURSOR = HTTPException(
-    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+    status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
     detail={"detail": "Invalid or malformed pagination cursor", "code": "INVALID_CURSOR"},
 )
 

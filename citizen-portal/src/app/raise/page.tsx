@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+
 import Link from 'next/link';
 import { useAppStore } from '@/store/useAppStore';
 import { translations } from '@/lib/translations';
@@ -14,20 +14,19 @@ import {
   MapPin,
   UploadCloud,
   FileText,
-  Image as ImageIcon,
+
   CheckCircle2,
-  AlertCircle,
+
   Compass,
-  ArrowRight,
-  Sparkles,
+
   LocateFixed,
   Trash2,
-  ShieldAlert,
+
   Loader2
 } from 'lucide-react';
 
 export default function RaiseProblemPage() {
-  const router = useRouter();
+
   const { language, user, addProblem, showToast, administrativeAreas, loadAdministrativeAreas } = useAppStore();
   const t = translations[language];
 
@@ -83,7 +82,7 @@ export default function RaiseProblemPage() {
           setIsDetectingGps(false);
           showToast('GPS Locked', `Coordinates captured: ${position.coords.latitude.toFixed(4)}° N, ${position.coords.longitude.toFixed(4)}° E`, 'success');
         },
-        (error) => {
+        () => {
           // Graceful fallback to authentic Jharkhand district coordinate
           setLatitude(23.3441 + (Math.random() - 0.5) * 0.05);
           setLongitude(85.3096 + (Math.random() - 0.5) * 0.05);

@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useAppStore } from '@/store/useAppStore';
 import { translations } from '@/lib/translations';
-import { PhoneCall, Mail, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
+import { PhoneCall, Mail, MapPin, ShieldCheck } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const language = useAppStore((state) => state.language);

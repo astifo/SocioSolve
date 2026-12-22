@@ -44,14 +44,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void loadUser();
+    let active = true;
+    queueMicrotask(() => {
+      if (active) void loadUser();
+    });
     // Re-check whenever tokens change anywhere in the app (login/logout/refresh-failure).
-    return onTokensChanged(() => {
+    const unsubscribe = onTokensChanged(() => {
       if (!getAccessToken()) {
         setUser(null);
         setStatus("unauthenticated");
       }
     });
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, [loadUser]);
 
   const login = useCallback(async (phone: string, code: string) => {

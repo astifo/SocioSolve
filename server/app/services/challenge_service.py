@@ -18,7 +18,7 @@ NOT_FOUND = HTTPException(
     status_code=status.HTTP_404_NOT_FOUND, detail={"detail": "Challenge not found", "code": "NOT_FOUND"}
 )
 AREA_NOT_FOUND = HTTPException(
-    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+    status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
     detail={
         "detail": "administrative_area_id does not reference an existing administrative area",
         "code": "INVALID_ADMINISTRATIVE_AREA",
@@ -41,7 +41,7 @@ CLUSTERING_REQUIRES_VALIDATOR = HTTPException(
     detail={"detail": "Only a VALIDATOR or SUPERADMIN can assign a challenge to a cluster", "code": "FORBIDDEN"},
 )
 CLUSTER_NOT_FOUND = HTTPException(
-    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+    status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
     detail={"detail": "cluster_id does not reference an existing cluster", "code": "INVALID_CLUSTER"},
 )
 
