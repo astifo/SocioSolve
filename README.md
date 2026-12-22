@@ -9,7 +9,7 @@
 [![Smart India Hackathon](https://img.shields.io/badge/Smart%20India%20Hackathon-2024%20%2F%202026-orange.svg?style=for-the-badge)](#)
 [![Organization: Govt of Jharkhand](https://img.shields.io/badge/Organization-Govt.%20of%20Jharkhand-138808.svg?style=for-the-badge)](#)
 [![Branch: main](https://img.shields.io/badge/Branch-main-blue.svg?style=for-the-badge)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](#)
+[![License](https://img.shields.io/badge/License-See%20terms-805ad5.svg?style=for-the-badge)](LICENSE)
 
 <p align="center">
   <b>Bridging the gap between 35+ million citizens and premier academic institutions & industries across all 24 districts of Jharkhand.</b>
@@ -18,6 +18,37 @@
 </div>
 
 ---
+
+## Problem and scope
+
+Repeated reports of the same local issue can leave residents without a clear outcome. SocioSolve connects civic reports in Jharkhand with government review, university project teams and industry support. It tracks evidence from intake through outcome verification.
+
+## Features, implementation and technology stack
+
+| Capability | Technology and source | Behavior |
+| --- | --- | --- |
+| Report and track | citizen-portal, Next.js, TypeScript and Zustand | Residents submit an issue and follow its status. A sample location differs from a device fix. |
+| Mobile access | Customer_App, Flutter and Dart | Demonstrates onboarding and reporting. Demo login is enabled by default. |
+| Coordinate | client, React Query and Next.js | Officials review challenges, universities manage projects and partners review opportunities. |
+| Persist and authorize | server, FastAPI, SQLAlchemy and PostgreSQL | Controls access to reports, roles, milestones and outcome records. |
+| Suggest related work | ml, Python and vector search | Supports human review of potentially related reports and themes. |
+
+### Workflow
+
+```mermaid
+flowchart LR
+    A["Citizen report"] --> B["Official review"] --> C["Group related reports"] --> D["Project milestones"] --> E["Verify outcomes"]
+```
+
+### Usage and verification
+
+Use the quick start and verification sections below. A useful end-to-end check is to submit a synthetic report, retrieve its tracking code, review it under an authorized role and confirm an unrelated user cannot modify it. Use disposable test databases.
+
+### Limitations and next steps
+
+This workflow does not guarantee resolution or payment. Device authentication, external SMS and mobile builds require separate verification. Remove personal details from sample data and screenshots.
+
+Validate the real mobile sign-in path and record separate results for device permissions, SMS delivery and the web workflow.
 
 ## 📋 Problem Statement Reference
 
