@@ -4,6 +4,12 @@
 
 Use GitHub private vulnerability reporting if it is enabled. Otherwise contact the maintainer privately through the profile. Do not include production records, tokens, phone numbers or OTPs in public issues, logs or screenshots.
 
+## Automated checks
+
+GitHub's default CodeQL setup scans JavaScript and TypeScript, Python, C/C++ and GitHub Actions on standard hosted runners. GitHub also schedules a weekly scan. The Flutter Android and Apple targets did not build with automatic setup. Kotlin, Swift and Dart are outside the verified coverage. Run the mobile build and device tests separately before releasing.
+
+Secret scanning and push protection are enabled. They cover supported patterns only. Never commit or push a credential to test the controls. If GitHub blocks a push, remove the secret from every affected commit and rotate any credential that may have been exposed. Keep the local staged scan active as an additional check.
+
 ## Dependency maintenance
 
 Review both lockfiles and both Python requirement files. An alert in one portal may affect another portal independently. Preserve the lockfiles when upgrading. Review overrides for PostCSS and Sharp against the Next.js dependency tree each time Next.js changes.
