@@ -70,35 +70,32 @@ export default function RaiseProblemPage() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Geolocation auto-detection handler
+  // The district reference is for display only. Never mark a sample as a GPS fix.
+  const showGpsSample = () => {
+    setLatitude(23.3441);
+    setLongitude(85.3096);
+    setIsGpsDetected(false);
+    setIsDetectingGps(false);
+    showToast('GPS unavailable', 'Showing sample coordinates for Ranchi. Retry to use your device location.', 'info');
+  };
+
   const handleDetectGps = () => {
-    setIsDetectingGps(true);
-    if ('geolocation' in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          setLatitude(position.coords.latitude);
-          setLongitude(position.coords.longitude);
-          setIsGpsDetected(true);
-          setIsDetectingGps(false);
-          showToast('GPS Locked', `Coordinates captured: ${position.coords.latitude.toFixed(4)}° N, ${position.coords.longitude.toFixed(4)}° E`, 'success');
-        },
-        () => {
-          // Graceful fallback to authentic Jharkhand district coordinate
-          setLatitude(23.3441 + (Math.random() - 0.5) * 0.05);
-          setLongitude(85.3096 + (Math.random() - 0.5) * 0.05);
-          setIsGpsDetected(true);
-          setIsDetectingGps(false);
-          showToast('GPS Simulated', 'Approximated coordinates for Jharkhand region.', 'info');
-        },
-        { timeout: 8000 }
-      );
-    } else {
-      setLatitude(23.3441);
-      setLongitude(85.3096);
-      setIsGpsDetected(true);
-      setIsDetectingGps(false);
-      showToast('GPS Simulation', 'Coordinates pinned to district headquarters.', 'info');
+    if (!navigator.geolocation) {
+      showGpsSample();
+      return;
     }
+    setIsDetectingGps(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setLatitude(coords.latitude);
+        setLongitude(coords.longitude);
+        setIsGpsDetected(true);
+        setIsDetectingGps(false);
+        showToast('GPS Locked', `Coordinates captured: ${coords.latitude.toFixed(4)}° N, ${coords.longitude.toFixed(4)}° E`, 'success');
+      },
+      showGpsSample,
+      { timeout: 8000 }
+    );
   };
 
   // File upload handler
@@ -384,7 +381,7 @@ export default function RaiseProblemPage() {
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-black" />
                   <span className="font-semibold text-black">
-                    Pinned Coordinates:
+                    {isGpsDetected ? 'Pinned Coordinates:' : 'Sample coordinates:'}
                   </span>
                   <span className="font-mono text-black">
                     {latitude.toFixed(4)}° N, {longitude.toFixed(4)}° E
