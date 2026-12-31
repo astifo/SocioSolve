@@ -1,4 +1,4 @@
-<img src=".github/astifo/banner.svg" alt="SocioSolve · Astifo" width="100%">
+<img src=".github/astifo/banner.svg" alt="SocioSolve · Astifo" title="Scout with the Astifo butterfly clasp" width="100%">
 
 <div align="center">
 
